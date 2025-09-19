@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CafeFlow OS - Restaurant Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #6a1b9a; /* Deep Purple */
+      --secondary-color: #ffb74d; /* Amber */
+      --background-light: #f3e5f5; /* Light Lavender */
+      --background-white: #ffffff;
+      --text-dark: #2c3e50; /* Dark Charcoal */
+      --text-light: #ecf0f1; /* Light Gray */
+      --border-color: #e0e0e0;
+      --box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: var(--background-white);
+      border-radius: 15px;
+      box-shadow: var(--box-shadow);
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 15px;
+    }
+
+    .tab-button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      background-color: #f0f0f0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-button.active {
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .tab-button:hover:not(.active) {
+      background-color: var(--secondary-color);
+    }
+
+    .tab-content {
+      padding: 30px 0;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      color: var(--primary-color);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .action-buttons button, .form-actions button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      color: var(--text-light);
+      background-color: var(--primary-color);
+    }
+
+    .action-buttons button:hover, .form-actions button:hover {
+      background-color: var(--secondary-color);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--secondary-color);
+    }
+
+    .form-actions {
+      margin-top: 20px;
+    }
+
+    .results {
+      margin-top: 25px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background-color: var(--background-white);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8f8f8;
+    }
+
+    tr:hover {
+      background-color: #f3e5f5;
+    }
+
+    #cartOutput, #ownerOutput {
+      margin-top: 20px;
+    }
+
+    .total-summary {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 20px;
+      color: var(--primary-color);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px auto;
+        padding: 15px;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.75rem;
+      }
+      .tabs {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .tab-button {
+        width: 100%;
+      }
+      .action-buttons {
+        flex-direction: column;
+      }
+      input, select, .action-buttons button, .form-actions button {
+        padding: 10px;
+        font-size: 0.9rem;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+      }
+      tr {
+        border: 1px solid var(--border-color);
+        margin-bottom: 10px;
+      }
+      td {
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+      }
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-left: 10px;
+        font-weight: bold;
+        text-align: left;
+      }
+    }
+
+    /* Smallest screens (optional, for extra control) */
+    @media (max-width: 480px) {
+        .container {
+            padding: 10px;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🍔 CafeFlow OS</h1>
+      <p>Restaurant Management System</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-button active" onclick="showTab('customer-tab')">Customer</button>
+      <button class="tab-button" onclick="showTab('owner-tab')">Owner</button>
+    </div>
+
+    <div class="tab-content">
+      <section id="customer-tab" class="section active">
+        <h2>Customer Menu</h2>
+        <div class="action-buttons">
+          <button onclick="viewMenu()">View Menu</button>
+          <button onclick="placeOrder()">Place Order</button>
+          <button onclick="viewCart()">View Cart</button>
+          <button onclick="checkout()">Checkout</button>
+        </div>
+        <div id="customerOutput" class="results"></div>
+      </section>
+
+      <section id="owner-tab" class="section">
+        <h2>Owner Dashboard</h2>
+        <div class="action-buttons">
+          <button onclick="ownerViewMenu()">View Menu</button>
+          <button onclick="showManagementForm('add-item-form')">Add New Item</button>
+          <button onclick="showManagementForm('remove-item-form')">Remove Item</button>
+        </div>
+        
+        <div id="ownerOutput" class="results"></div>
+
+        <div id="add-item-form" class="management-form" style="display: none;">
+          <h3>Add New Item</h3>
+          <div class="form-group">
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" placeholder="e.g., Spicy Chicken Burger">
+          </div>
+          <div class="form-group">
+            <label for="itemPrice">Price (Rs.)</label>
+            <input type="number" id="itemPrice" placeholder="e.g., 450">
+          </div>
+          <div class="form-group">
+            <label for="itemCategory">Category</label>
+            <input type="text" id="itemCategory" placeholder="e.g., Burgers">
+          </div>
+          <div class="form-actions">
+            <button onclick="addItem()">Add Item</button>
+          </div>
+        </div>
+
+        <div id="remove-item-form" class="management-form" style="display: none;">
+          <h3>Remove Item</h3>
+          <div class="form-group">
+            <label for="removeIndex">Item Index</label>
+            <input type="number" id="removeIndex" placeholder="Enter index from the menu list">
+          </div>
+          <div class="form-actions">
+            <button onclick="removeItem()">Remove Item</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let menu = [
+      {name: "Zinger Burger", price: 350, category: "Burgers"},
+      {name: "Cheese Burger", price: 300, category: "Burgers"},
+      {name: "French Fries", price: 150, category: "Sides"},
+      {name: "Onion Rings", price: 180, category: "Sides"},
+      {name: "Cold Drink", price: 100, category: "Drinks"},
+      {name: "Fresh Juice", price: 150, category: "Drinks"},
+      {name: "Pizza", price: 800, category: "Main Course"},
+      {name: "Biryani", price: 200, category: "Main Course"},
+      {name: "Ice Cream", price: 200, category: "Desserts"},
+      {name: "Chocolate Cake", price: 250, category: "Desserts"}
+    ];
+    let cart = [];
+
+    // TABS FUNCTIONALITY
+    function showTab(tabId) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[onclick="showTab('${tabId}')"]`).classList.add('active');
+      // Clear output on tab switch
+      document.getElementById('customerOutput').innerHTML = '';
+      document.getElementById('ownerOutput').innerHTML = '';
+      // Hide all management forms when switching tabs
+      document.querySelectorAll('.management-form').forEach(form => form.style.display = 'none');
+    }
+
+    function showManagementForm(formId) {
+      document.querySelectorAll('.management-form').forEach(form => {
+        form.style.display = 'none';
+      });
+      document.getElementById(formId).style.display = 'block';
+      document.getElementById('ownerOutput').innerHTML = ''; // Clear previous output
+    }
+
+    // CUSTOMER FUNCTIONS
+    function viewMenu() {
+      let output = `
+        <h3>Full Menu</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>`;
+      menu.forEach((item, i) => {
+        output += `<tr>
+          <td data-label="Index">${i + 1}</td>
+          <td data-label="Name">${item.name}</td>
+          <td data-label="Price">Rs. ${item.price}</td>
+          <td data-label="Category">${item.category}</td>
+        </tr>`;
+      });
+      output += `
+          </tbody>
+        </table>`;
+      document.getElementById("customerOutput").innerHTML = output;
+      // showManagementForm('empty'); // This function call should be handled differently if needed
+    }
+
+    function placeOrder() {
+      let index = prompt("Enter the index of the item you want to add to your cart:");
+      if (index > 0 && index <= menu.length) {
+        cart.push(menu[index - 1]);
+        alert(menu[index - 1].name + " has been added to your cart!");
+      } else {
+        alert("Invalid item index. Please view the menu first and enter a valid number.");
+      }
+    }
+
+    function viewCart() {
+      if (cart.length === 0) {
+        document.getElementById("customerOutput").innerHTML = "<p>Your cart is empty. Time to add some delicious items! 😋</p>";
+        return;
+      }
+      let total = 0;
+      let output = "<h3>Your Cart</h3><table><thead><tr><th>Name</th><th>Price</th></tr></thead><tbody>";
+      cart.forEach(item => {
+        output += `<tr><td data-label="Name">${item.name}</td><td data-label="Price">Rs. ${item.price}</td></tr>`;
+        total += item.price;
+      });
+      output += `</tbody></table><p class="total-summary">Total: Rs. ${total}</p>`;
+      document.getElementById("customerOutput").innerHTML = output;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      alert(`Your total bill is Rs. ${total}. Thank you for your order! 🎉`);
+      cart = [];
+      document.getElementById("customerOutput").innerHTML = "<p>Order placed successfully! Your cart has been cleared.</p>";
+    }
+
+    // OWNER FUNCTIONS
+    function ownerViewMenu() {
+      let output = `
+        <h3>Current Menu</h3>
+        <p>Use the index to remove or modify items.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>`;
+      menu.forEach((item, i) => {
+        output += `<tr>
+          <td data-label="Index">${i + 1}</td>
+          <td data-label="Name">${item.name}</td>
+          <td data-label="Price">Rs. ${item.price}</td>
+          <td data-label="Category">${item.category}</td>
+        </tr>`;
+      });
+      output += `
+          </tbody>
+        </table>`;
+      document.getElementById("ownerOutput").innerHTML = output;
+      // showManagementForm('empty'); // This function call should be handled differently if needed
+    }
+
+    function addItem() {
+      let name = document.getElementById("itemName").value.trim();
+      let price = document.getElementById("itemPrice").value.trim();
+      let category = document.getElementById("itemCategory").value.trim();
+      if (name && price && category) {
+        menu.push({name, price: parseFloat(price), category});
+        alert(`${name} has been added successfully!`);
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemPrice").value = "";
+        document.getElementById("itemCategory").value = "";
+        ownerViewMenu();
+      } else {
+        alert("Please fill in all fields to add a new item.");
+      }
+    }
+
+    function removeItem() {
+      let index = parseInt(document.getElementById("removeIndex").value, 10);
+      if (index > 0 && index <= menu.length) {
+        let removedItem = menu.splice(index - 1, 1);
+        alert(`${removedItem[0].name} has been removed!`);
+        document.getElementById("removeIndex").value = "";
+        ownerViewMenu();
+      } else {
+        alert("Invalid index. Please enter a valid number from the menu list.");
+      }
+    }
+  </script>
+</body>
+</html>
